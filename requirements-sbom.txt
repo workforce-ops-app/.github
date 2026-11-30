@@ -1,0 +1,3 @@
+# The SBOM tool the reusable CI workflow installs in a venv of its own, so the
+# list it writes holds only the calling repo's packages. Dependabot keeps it current.
+cyclonedx-bom==9.0.0

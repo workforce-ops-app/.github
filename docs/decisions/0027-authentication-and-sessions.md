@@ -27,6 +27,7 @@ Background: the team's [design review sign-off](https://github.com/workforce-ops
 - Phone demos need HTTPS for the `__Host-` cookie to work ([0031](0031-demo-environment-and-data.md)).
 - A 15-character minimum is stricter than many sites; the sign-up and reset screens should explain it (a passphrase works well).
 - Company security settings may only make these stricter ([0025](0025-sensitive-actions-and-security-settings.md)).
+- Sign-in uses a password only; why that is accepted, and what makes up for it, is in [0040](0040-password-only-sign-in.md).
 
 ## Alternatives considered
 - **Token-based sessions (JWT in the browser):** harder to revoke, and storing them in JavaScript exposes them to XSS.

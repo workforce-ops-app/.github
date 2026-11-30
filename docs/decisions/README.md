@@ -32,7 +32,7 @@ New records start from [`../templates/decision.md`](../templates/decision.md) an
 | [0024](0024-authorization-model.md) | Authorization model: permissions, reporting lines, and escalation rules | Accepted |
 | [0025](0025-sensitive-actions-and-security-settings.md) | Safeguards for sensitive actions and "stricter only" company security settings | Accepted |
 | [0026](0026-api-conventions.md) | API conventions | Accepted |
-| [0027](0027-authentication-and-sessions.md) | Authentication, sessions, and onboarding | Accepted; company sign-up changed by 0038 |
+| [0027](0027-authentication-and-sessions.md) | Authentication, sessions, and onboarding | Accepted; company sign-up changed by 0038; password-only sign-in accepted in 0040 |
 | [0028](0028-backup-and-recovery.md) | Backup and recovery | Accepted |
 | [0029](0029-request-approval-routing.md) | Request approval routing | Accepted |
 | [0030](0030-security-study-method.md) | Security study method | Accepted |
@@ -45,3 +45,4 @@ New records start from [`../templates/decision.md`](../templates/decision.md) an
 | [0037](0037-pr-format-rules-warn.md) | PR format rules warn instead of failing CI | Accepted |
 | [0038](0038-final-demo-scope.md) | Final demo scope: five web features, the security study kept | Accepted; four items moved to stretch by 0039 |
 | [0039](0039-final-target-and-cuts.md) | Finish the demo and the report by Dec 8, and move four items to stretch | Accepted |
+| [0040](0040-password-only-sign-in.md) | Password-only sign-in for this project, with the controls that make up for it | Accepted |

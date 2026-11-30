@@ -18,7 +18,7 @@ ASVS 5.0 V6.3.3 asks Level 2 applications for multi-factor authentication. NIST 
   - **Guessing is slow:** lockouts after 5, 10, and 15 wrong passwords (15 minutes up to 1 hour each time), counted per account across sign-in, re-entry, and password changes; 20 sign-in attempts per minute per address. Every failure takes the same time, so a lock does not reveal that the account exists.
   - **A stolen database is expensive to crack:** Argon2id at about 0.5 s per guess.
   - **A stolen password does less:** sensitive actions ask for the password again within the last 5 minutes ([0025](0025-sensitive-actions-and-security-settings.md)); sessions end after 1 hour idle and at most 30 days; changing the password signs out every other device.
-  - **A break-in can be seen:** sign-ins, failed re-entries, and lockouts are in the audit log and the security events.
+  - **A break-in can be seen:** every sign-in, failed sign-in, and lockout is in the audit log (`auth.signed_in`, `auth.sign_in_failed`, `auth.locked`); failed and locked password re-entries are also security events on the security page.
 - **When to revisit:** if the project continues after the course, or if a real company uses it, two-factor sign-in (an authenticator app, or passkeys) comes before any other stretch item.
 
 ## Consequences

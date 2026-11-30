@@ -76,6 +76,29 @@ jobs:
         run: python "$RUNNER_TEMP/shared/scripts/ci_runner.py" --config ci.toml --out ci-results/checks.json
         env:
           PR_LABELS: ${{ github.event_name == 'pull_request' && toJSON(github.event.pull_request.labels.*.name) || '[]' }}
+      # Software bill of materials (SBOM, CycloneDX JSON): every package the repo
+      # installs, kept as the `sbom` artifact of each run (dependencies guide, .github#72).
+      # Python: read from the environment the operations ran in, by a tool installed in a
+      # venv of its own so it does not list itself. Node: read from package-lock.json.
+      - name: Write the software bill of materials
+        if: always()
+        env:
+          STACK: ${{ inputs.stack }}
+        run: |
+          mkdir -p sbom
+          if [ "$STACK" = "node" ]; then
+            npm sbom --sbom-format cyclonedx --package-lock-only > sbom/sbom.cdx.json
+          else
+            python -m venv "$RUNNER_TEMP/sbom-tool"
+            "$RUNNER_TEMP/sbom-tool/bin/pip" install --quiet -r "$RUNNER_TEMP/shared/requirements-sbom.txt"
+            "$RUNNER_TEMP/sbom-tool/bin/cyclonedx-py" environment "$(command -v python)" --of JSON -o sbom/sbom.cdx.json
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sbom
+          path: sbom/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

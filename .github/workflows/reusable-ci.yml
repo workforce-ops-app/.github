@@ -80,17 +80,21 @@ jobs:
       # installs, kept as the `sbom` artifact of each run (dependencies guide, .github#72).
       # Python: read from the environment the operations ran in, by a tool installed in a
       # venv of its own so it does not list itself. Node: read from package-lock.json.
+      # The tool's version is pinned here, not read from the shared checkout, so this step
+      # runs nothing that comes from `shared-ref` (CodeQL actions/cache-poisoning). Update
+      # SBOM_TOOL by hand with the monthly pre-commit update (dependencies guide).
       - name: Write the software bill of materials
         if: always()
         env:
           STACK: ${{ inputs.stack }}
+          SBOM_TOOL: cyclonedx-bom==9.0.0
         run: |
           mkdir -p sbom
           if [ "$STACK" = "node" ]; then
             npm sbom --sbom-format cyclonedx --package-lock-only > sbom/sbom.cdx.json
           else
             python -m venv "$RUNNER_TEMP/sbom-tool"
-            "$RUNNER_TEMP/sbom-tool/bin/pip" install --quiet -r "$RUNNER_TEMP/shared/requirements-sbom.txt"
+            "$RUNNER_TEMP/sbom-tool/bin/pip" install --quiet "$SBOM_TOOL"
             "$RUNNER_TEMP/sbom-tool/bin/cyclonedx-py" environment "$(command -v python)" --of JSON -o sbom/sbom.cdx.json
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

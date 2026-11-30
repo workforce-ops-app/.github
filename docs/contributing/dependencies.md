@@ -13,6 +13,7 @@
 | Docker base images | pinned tags | Dependabot, within the versions above |
 | GitHub Actions | pinned to exact commit SHAs, with the version in a comment | Dependabot |
 | pre-commit hooks | `rev:` in `.pre-commit-config.yaml` | `pre-commit autoupdate` (monthly, in a `chore(deps)` PR) |
+| SBOM tool (`cyclonedx-bom`) | `SBOM_TOOL` in `reusable-ci.yml` | by hand, in the same monthly PR |
 
 Actions are pinned to commit SHAs instead of tags like `@v7` because a tag can be moved to different code. This protects the supply chain.
 
@@ -53,7 +54,7 @@ A vulnerable dependency is found by the `audit` operation in CI (pip-audit in th
 
 Every CI run writes a **software bill of materials (SBOM)**: a list of every package the repository installs, with its exact version, in the CycloneDX JSON format. It is kept as the `sbom` artifact of the run (Actions tab, the run, **Artifacts**), so for any commit on `main` we can answer "do we use the package in today's advisory, and which version?"
 
-- **Backend and this repository:** `cyclonedx-py environment` reads the Python environment the CI operations ran in (runtime and development packages). The tool is pinned in `requirements-sbom.txt` here and installed in a venv of its own, so it does not list itself.
+- **Backend and this repository:** `cyclonedx-py environment` reads the Python environment the CI operations ran in (runtime and development packages). The tool is pinned in the workflow (`SBOM_TOOL` in `reusable-ci.yml`) and installed in a venv of its own, so it does not list itself. It is pinned there rather than in a requirements file so the step runs nothing from the shared checkout (a CodeQL rule); Dependabot cannot see that pin, so it is updated by hand with the monthly `pre-commit autoupdate`.
 - **Frontend:** `npm sbom --sbom-format cyclonedx --package-lock-only` reads `package-lock.json`. The frontend's npm packages are build and test tools only; the nginx image ships none of them.
 - The step is in the shared `reusable-ci.yml`, so every repository gets it without changes of its own. GitHub keeps artifacts for 90 days; the SBOM for an older commit can be made again from its lock files.
 

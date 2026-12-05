@@ -6,9 +6,9 @@
 
 - IEEE conference proceedings template, **at most 10 pages**, PDF or Word.
 - **Written in LaTeX** with the official `IEEEtran` class, in the `report/` folder of the [workforce-ops-research](https://github.com/workforce-ops-app/workforce-ops-research) repository (agreed 2026-11-09). One file per section, so both teammates can edit at the same time; CI builds the PDF on every pull request and fails if it passes 10 pages.
-- File name: `DescriptivePhrase ProjReport.pdf`, e.g. `Secure Workforce Operations ProjReport.pdf`.
+- File name: `DescriptivePhrase_ProjReport.pdf` (an underscore before `ProjReport`): ours is `SecureWorkforceOperations_ProjReport.pdf`.
 - **Structured abstract:** Context, Goal, Method, Results, Conclusions (4 to 6 sentences).
-- Each team member submits their own copy.
+- Each team member submits their own copy on Canvas by **December 10 before midnight**: the PDF, the LaTeX source as a zip, and all datasets and artifacts (source code, scripts) as a zip. The research repository's `scripts/package_submission.py` builds all three from the `final-report` tag.
 
 ## Research questions
 
